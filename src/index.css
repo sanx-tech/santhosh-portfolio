@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENS — "Signal Trace" system
+   Inspired by PCB circuitry + terminal/IDE aesthetics, tying
+   Santhosh's ECE background to his software/AI practice.
+   ============================================================ */
+@theme {
+  --color-ink: #0a0f0d;          /* base background */
+  --color-ink-raised: #0f1613;   /* panel / raised surface */
+  --color-ink-line: #16201c;     /* hairline borders on dark */
+
+  --color-mint: #4fffb0;         /* primary accent — circuit trace glow */
+  --color-mint-dim: #2e8f64;
+  --color-amber: #ffb454;        /* secondary accent — solder highlight */
+
+  --color-fog: #ecf1ee;          /* primary text */
+  --color-sage: #93a9a1;         /* muted text */
+  --color-moss: #5c6e68;         /* dim text / placeholders */
+
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-pulse-slow: pulseSlow 3.2s ease-in-out infinite;
+  --animate-trace: traceDash 2.4s linear infinite;
+}
+
+@layer base {
+  * {
+    scroll-behavior: smooth;
+  }
+
+  html {
+    background-color: var(--color-ink);
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-fog);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-mint);
+    color: var(--color-ink);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-ink-line);
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-mint-dim);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer utilities {
+  /* Glass panel used by cards across the site */
+  .glass {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .glass-hover {
+    transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+  }
+  .glass-hover:hover {
+    border-color: rgba(79, 255, 176, 0.35);
+    background: rgba(255, 255, 255, 0.055);
+    box-shadow: 0 18px 40px -18px rgba(79, 255, 176, 0.25);
+  }
+
+  .text-gradient {
+    background: linear-gradient(110deg, var(--color-fog) 10%, var(--color-mint) 55%, var(--color-amber) 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    color: var(--color-mint);
+  }
+
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  50% { transform: translateY(-22px) translateX(10px); }
+}
+
+@keyframes pulseSlow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes traceDash {
+  to { stroke-dashoffset: -40; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
